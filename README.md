@@ -29,7 +29,9 @@ Bu loyiha **tijoriy mahsulot**.
 
 **Narx: 350$ – 400$** (versiya va funksiyalar to'plamiga qarab).
 
-**To'lash:** Payme / Click orqali. To'lov ma'lumotlari va xarid uchun muallifga GitHub profili yoki Issues orqali yozing — sizga shaxsan to'lov havolasi yuboriladi.
+**To'lash:** Payme / Click orqali. Narx va xarid bo'yacha yozing:
+
+**Telegram: https://t.me/tg_64719 ** — muallif bilan bog'laning, sizga to'lov havolasi yuboriladi.
 
 Litsenziya: **Custom Commercial License** — sotib olgandan keyin shaxsiy va tijoriy foydalanishga ruxsat. Qayta sotish (resell) taqiqlangan.
 
