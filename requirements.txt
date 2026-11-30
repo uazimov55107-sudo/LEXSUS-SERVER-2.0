@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+psutil
+sqlalchemy
+python-multipart
+pydantic-settings
+passlib
+bcrypt
+python-jose

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0912">
+<title>LEXSUS SERVER 2.0</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon">L</div>
+    <div>
+      <h2>LEXSUS</h2>
+      <small>SERVER <span>2.0</span></small>
+    </div>
+  </div>
+
+  <div class="nav-label">MAIN MENU</div>
+  <nav id="navigation">
+    <button class="nav-item active" data-page="dashboard"><span>◈</span> Dashboard</button>
+    <button class="nav-item" data-page="servers"><span>▣</span> Servers</button>
+    <button class="nav-item" data-page="monitoring"><span>◉</span> Monitoring</button>
+    <button class="nav-item" data-page="processes"><span>⌘</span> Processes</button>
+    <button class="nav-item" data-page="storage"><span>▤</span> Storage</button>
+    <button class="nav-item" data-page="network"><span>⌁</span> Network</button>
+
+    <div class="nav-label">MANAGEMENT</div>
+    <button class="nav-item" data-page="security"><span>⬡</span> Security</button>
+    <button class="nav-item" data-page="users"><span>♙</span> Users</button>
+    <button class="nav-item" data-page="terminal"><span>›_</span> Terminal</button>
+    <button class="nav-item" data-page="logs"><span>▧</span> System Logs</button>
+    <button class="nav-item" data-page="api"><span>⌘</span> API</button>
+
+    <div class="nav-label">SYSTEM</div>
+    <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="connection"><span class="pulse"></span> System connected</div>
+    <small>LEXSUS SERVER v2.0.0</small>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="top-left">
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <div>
+        <div class="breadcrumb">LEXSUS / <span id="breadcrumb">Dashboard</span></div>
+        <h2 id="pageTitle">Dashboard</h2>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="live-status"><span class="pulse"></span> LIVE</div>
+      <div class="avatar">L</div>
+    </div>
+  </header>
+
+  <section class="content">
+    <div id="dashboardPage" class="page">
+      <div class="welcome">
+        <div>
+          <div class="eyebrow">SERVER CONTROL CENTER</div>
+          <h1>Welcome to <span>LEXSUS</span></h1>
+          <p>Server infrastructure monitoring and management.</p>
+        </div>
+        <div class="server-chip">
+          <span class="pulse"></span>
+          <div><b id="hostName">Loading...</b><small>Primary server</small></div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-head"><span>CPU USAGE</span><span class="stat-icon">◈</span></div>
+          <div class="stat-value" id="cpuValue">--%</div>
+          <div class="progress"><div id="cpuBar"></div></div>
+          <small id="cpuInfo">Loading processor...</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-head"><span>MEMORY USAGE</span><span class="stat-icon">▤</span></div>
+          <div class="stat-value" id="ramValue">--%</div>
+          <div class="progress"><div id="ramBar"></div></div>
+          <small id="ramInfo">Loading memory...</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-head"><span>DISK USAGE</span><span class="stat-icon">▣</span></div>
+          <div class="stat-value" id="diskValue">--%</div>
+          <div class="progress"><div id="diskBar"></div></div>
+          <small id="diskInfo">Loading storage...</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-head"><span>UPTIME</span><span class="stat-icon">◷</span></div>
+          <div class="stat-value uptime" id="uptimeValue">--</div>
+          <div class="uptime-line">System running time</div>
+          <small id="platformInfo">Checking platform...</small>
+        </article>
+      </div>
+
+      <div class="section-heading">
+        <div><h3>Performance Analytics</h3><p>Real-time infrastructure metrics</p></div>
+        <span class="live-tag">● LIVE MONITORING</span>
+      </div>
+
+      <div class="charts-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><h3>CPU Performance</h3><p>Processor utilization</p></div><span class="chart-number" id="chartCpu">--%</span></div>
+          <div class="chart-wrap"><canvas id="cpuChart"></canvas></div>
+        </article>
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><h3>Memory Performance</h3><p>RAM utilization</p></div><span class="chart-number" id="chartRam">--%</span></div>
+          <div class="chart-wrap"><canvas id="ramChart"></canvas></div>
+        </article>
+      </div>
+
+      <div class="bottom-grid">
+        <article class="panel">
+          <div class="panel-heading"><div><h3>Network Traffic</h3><p>Current network throughput</p></div><span class="live-tag">LIVE</span></div>
+          <div class="network-stats">
+            <div><small>↓ DOWNLOAD</small><strong id="downloadValue">0 Mbps</strong></div>
+            <div><small>↑ UPLOAD</small><strong id="uploadValue">0 Mbps</strong></div>
+          </div>
+          <div class="network-total"><span>Total received: <b id="receivedValue">--</b></span><span>Total sent: <b id="sentValue">--</b></span></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><div><h3>System Information</h3><p>Host environment</p></div></div>
+          <div class="info-list">
+            <div><span>Hostname</span><b id="infoHost">--</b></div>
+            <div><span>Operating system</span><b id="infoSystem">--</b></div>
+            <div><span>Platform</span><b id="infoPlatform">--</b></div>
+            <div><span>CPU cores</span><b id="infoCores">--</b></div>
+            <div><span>Last update</span><b id="lastUpdate">--</b></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div id="otherPage" class="page hidden">
+      <div class="welcome">
+        <div><div class="eyebrow">LEXSUS MANAGEMENT</div><h1 id="otherTitle">Servers</h1><p id="otherDescription">Infrastructure management</p></div>
+      </div>
+      <div class="panel section-placeholder">
+        <div class="placeholder-icon">◈</div>
+        <h2 id="otherHeading">Servers Management</h2>
+        <p id="otherText">This module is being prepared.</p>
+        <div id="moduleContent"></div>
+        <span class="module-version">LEXSUS SERVER 2.0</span>
+      </div>
+    </div>
+
+    <div class="footer">© 2026 LEXSUS SERVER 2.0 <span>Built for infrastructure control</span></div>
+  </section>
+</main>
+</div>
+
+<script src="/static/js/modules.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
